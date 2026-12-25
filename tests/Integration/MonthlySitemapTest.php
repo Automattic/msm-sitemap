@@ -42,7 +42,7 @@ class MonthlySitemapTest extends TestCase {
 	 * The index lists one sitemap per month when the filter is on.
 	 */
 	public function test_index_lists_months_when_enabled(): void {
-		$this->add_test_filter( 'msm_sitemap_index_by_month', '__return_true' );
+		add_filter( 'msm_sitemap_index_by_month', '__return_true' );
 
 		$xml = Metro_Sitemap::build_root_sitemap_xml();
 
@@ -56,8 +56,8 @@ class MonthlySitemapTest extends TestCase {
 	 * Monthly URLs use the yearly index URL when both filters are on.
 	 */
 	public function test_index_by_month_and_year(): void {
-		$this->add_test_filter( 'msm_sitemap_index_by_month', '__return_true' );
-		$this->add_test_filter( 'msm_sitemap_index_by_year', '__return_true' );
+		add_filter( 'msm_sitemap_index_by_month', '__return_true' );
+		add_filter( 'msm_sitemap_index_by_year', '__return_true' );
 
 		$xml = Metro_Sitemap::build_root_sitemap_xml( 2019 );
 
@@ -73,7 +73,7 @@ class MonthlySitemapTest extends TestCase {
 	public function test_month_lastmod_uses_newest_day(): void {
 		global $wpdb;
 
-		$this->add_test_filter( 'msm_sitemap_index_by_month', '__return_true' );
+		add_filter( 'msm_sitemap_index_by_month', '__return_true' );
 
 		$sitemap_id = Metro_Sitemap::get_sitemap_post_id( 2019, 8, 15 );
 		$wpdb->update( $wpdb->posts, array( 'post_modified' => '2030-01-02 03:04:05' ), array( 'ID' => $sitemap_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
@@ -89,7 +89,7 @@ class MonthlySitemapTest extends TestCase {
 	 * A month request returns the URLs of every day in that month.
 	 */
 	public function test_monthly_sitemap_joins_days(): void {
-		$this->add_test_filter( 'msm_sitemap_index_by_month', '__return_true' );
+		add_filter( 'msm_sitemap_index_by_month', '__return_true' );
 
 		$xml = Metro_Sitemap::build_xml(
 			array(
@@ -133,7 +133,7 @@ class MonthlySitemapTest extends TestCase {
 	 * Days removed with the msm_sitemap_index filter are left out of the monthly sitemap.
 	 */
 	public function test_monthly_sitemap_respects_index_filter(): void {
-		$this->add_test_filter(
+		add_filter(
 			'msm_sitemap_index',
 			function ( $sitemaps ) {
 				return array_values( array_diff( $sitemaps, array( '2019-08-15 00:00:00' ) ) );
@@ -151,7 +151,7 @@ class MonthlySitemapTest extends TestCase {
 	 * A month with no sitemaps returns false, so the template sends a 404.
 	 */
 	public function test_empty_month_returns_false(): void {
-		$this->add_test_filter( 'msm_sitemap_index_by_month', '__return_true' );
+		add_filter( 'msm_sitemap_index_by_month', '__return_true' );
 
 		$this->assertFalse(
 			Metro_Sitemap::build_xml(
@@ -190,7 +190,7 @@ class MonthlySitemapTest extends TestCase {
 	 * Daily sitemaps still work when the filter is on.
 	 */
 	public function test_daily_sitemap_still_works(): void {
-		$this->add_test_filter( 'msm_sitemap_index_by_month', '__return_true' );
+		add_filter( 'msm_sitemap_index_by_month', '__return_true' );
 
 		$xml = Metro_Sitemap::build_xml(
 			array(
