@@ -82,7 +82,7 @@ class Site {
 	/**
 	 * Check if the sitemap index lists one sitemap per month instead of one per day.
 	 *
-	 * @since 1.6.0
+	 * @since 1.7.0
 	 *
 	 * @return bool True if indexed by month, false otherwise.
 	 */
