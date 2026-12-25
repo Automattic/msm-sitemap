@@ -18,6 +18,7 @@ Most of these hooks change what goes into a sitemap when it's built. Sitemaps ar
 | [`msm_sitemap_index_appended_xml`](#msm_sitemap_index_appended_xml) | Filter | Extra XML in the index |
 | [`msm_sitemap_index_xml`](#msm_sitemap_index_xml) | Filter | The whole index XML |
 | [`msm_sitemap_index_by_year`](#msm_sitemap_index_by_year) | Filter | One index per year |
+| [`msm_sitemap_index_by_month`](#msm_sitemap_index_by_month) | Filter | One sitemap per month in the index |
 | [`msm_sitemap_is_enabled`](#msm_sitemap_is_enabled) | Filter | Whether sitemaps are enabled |
 | [`msm_sitemap_cron_enabled`](#msm_sitemap_cron_enabled) | Filter | Whether automatic updates run |
 | [`msm_sitemap_use_cron_builder`](#msm_sitemap_use_cron_builder) | Filter | Whether WP-Cron rebuilds sitemaps |
@@ -120,6 +121,14 @@ Filters the finished index XML.
 Filters whether to publish one index per year (`/sitemap-2024.xml`) instead of a single `/sitemap.xml`. Read when the theme has loaded, so add it at the top level of a plugin or `functions.php`. Rebuild the rewrite rules after changing it.
 
 - `bool $by_year` Default `false`.
+
+### msm_sitemap_index_by_month
+
+Filters whether the index lists one sitemap per month instead of one per day. See [Index sitemaps by month](customizing.md#index-sitemaps-by-month).
+
+- `bool $by_month` Default `false`.
+
+Since 1.7.0.
 
 ## Enabling and scheduling
 

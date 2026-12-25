@@ -104,6 +104,20 @@ add_filter( 'msm_sitemap_index_by_year', '__return_true' );
 
 The index moves from `/sitemap.xml` to `/sitemap-2024.xml` and so on, and robots.txt lists one line per year. Rebuild the rewrite rules after adding or removing this filter, by saving **Settings → Permalinks** or running `wp rewrite flush`. See [Serving sitemaps](serving-sitemaps.md#sitemap-urls) for the full set of URLs.
 
+## Index sitemaps by month
+
+Sites with many years of content can end up with thousands of daily sitemaps in the index. Some tools, such as Google Search Console, only show the first 1,000. To list one sitemap per month instead:
+
+```php
+add_filter( 'msm_sitemap_index_by_month', '__return_true' );
+```
+
+The index then lists URLs such as `/sitemap.xml?yyyy=2019&mm=08`. Each monthly sitemap joins the URLs of that month's daily sitemaps. Daily sitemap URLs keep working. Monthly URLs return a 404 when this filter is off.
+
+A monthly sitemap holds at most 50,000 URLs, and any URLs past that are left out. With the default of 500 URLs per day a month holds at most 15,500, so this only matters if you raise `msm_sitemap_entry_posts_per_page` above about 1,600.
+
+You can use this together with `msm_sitemap_index_by_year`, in which case the monthly URLs look like `/sitemap-2019.xml?mm=08`.
+
 ## Leave days out of the index
 
 The `msm_sitemap_index` filter receives the dates in the index, as `Y-m-d H:i:s` strings. To list only days from 2020 onwards:
